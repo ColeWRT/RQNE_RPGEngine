@@ -1,0 +1,20 @@
+{
+    "quests" : {
+        "quest_001" : {
+            "name" : "Get Callum's orders",
+            "prerequisites" : []
+        },
+        "quest_002" : {
+            "name" : "See what the Denizen wants",
+            "prerequisites" : ["quest_001"]
+        },
+        "quest_003" : {
+            "name" : "Prepare a tea set",
+            "prerequisites" : ["quest_002"]
+        },
+        "quest_004" : {
+            "name" : "Deliver the Denizen's Blessing",
+            "prerequisites" : ["quest_003"]
+        }
+    }
+}

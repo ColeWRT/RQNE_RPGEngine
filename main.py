@@ -1,7 +1,7 @@
 from rpgraph import MapNode, MapGraph
 
 def main():
-    map = MapGraph("map.json")
+    map = MapGraph("world_map.json")
     print(map)
 
 if __name__ == "__main__":
