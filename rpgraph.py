@@ -73,8 +73,12 @@ class MapGraph:
                 # Create map node for each room id
                 self.add_room(room_id, set(data["neighbors"]), data["name"], data["properties"])
 
+        # Checks on Map Structure
         if self.has_islands():
             raise ValueError("Isolated islands detected in " + map_file + "!")
+        if not self.is_bidirectional():
+            raise ValueError("Directed edges detected in " + map_file + "!")
+
     
     def add_room(self, id : str, neighbors : set, name : str, properties : dict):
             self.map_nodes[id] = MapNode(id, neighbors, name, properties)
@@ -90,7 +94,7 @@ class MapGraph:
             return False
 
         # Select start node and set up frontier/visited
-        start_node = list(self.map_nodes.values())[0]
+        start_node = list(self.map_nodes.keys())[0]
         frontier = deque([start_node])
         visited = set()
 
@@ -104,13 +108,25 @@ class MapGraph:
             visited.add(curr_node)
 
             # Add neighbors of curr_node to frontier 
-            for node_key in curr_node.neighbors:
-                if node_key in self.map_nodes:
-                    neighbor_node = self.map_nodes[node_key]
+            for neighbor_node in self.map_nodes[curr_node].neighbors:
+                if neighbor_node in self.map_nodes:
                     if neighbor_node not in visited:
-                        frontier.append(curr_node)
+                        frontier.append(neighbor_node)
+                else:
+                    raise ValueError("Reference to nonexistent neighbor!")
 
         return len(visited) != len(self.map_nodes)
+
+    # Bidirectional Verification
+    def is_bidirectional(self):
+        for room_id, node in self.map_nodes.items():
+                for neighbor_id in node.neighbors:
+                    if neighbor_id not in self.map_nodes:
+                        return False
+                    neighbor_node = self.get_room(neighbor_id)
+                    if (room_id not in neighbor_node.neighbors):
+                        return False
+        return True
 
     # Get Room helper function
     def get_room(self, room_id : str):
@@ -126,6 +142,7 @@ class QuestNode(Node):
         self.name = quest_name
         self.prerequisites = self.neighbors # Alias for clarity
 
+    # STR method for manual debugging
     def __str__(self):
         return self.node_id + ": {\n\tName: " + self.name + "\n\tPrerequisites: " + str(self.neighbors) + "\n}"
 
@@ -143,7 +160,7 @@ class QuestGraph:
          # Load quests from JSON file into quest_nodes dictionary
         with open("resources/"+quest_file, "r") as file:
             for quest_id, data in json.load(file)["quests"].items():
-                # Create map node for each room id
+                # Create quest node for each id
                 self.add_quest(quest_id, data["name"], set(data["prerequisites"]))
 
         # Check for cycles upon initialization, guarentee graph is safe
