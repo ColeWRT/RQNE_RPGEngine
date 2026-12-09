@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 import unittest
-import circles
+import unittest_practice.circles as circles
 import numpy as np
 
 class TestFunctions(unittest.TestCase):

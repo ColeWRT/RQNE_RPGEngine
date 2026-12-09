@@ -23,7 +23,7 @@ class TestMapAndQuestGraphs(unittest.TestCase):
         # Ensure that a non-bidirectional graph gets flagged
         # Tested using an intentionally broken copy of world_map.json
         with self.assertRaises(ValueError) as cm:
-            map_graph = MapGraph("directed_map.json")
+            map_graph = MapGraph("testing_resources/directed_map.json")
         # Verify it was actually the directed edges error
         self.assertIn("Directed edges", str(cm.exception))
         
@@ -35,7 +35,7 @@ class TestMapAndQuestGraphs(unittest.TestCase):
 
         # Test island detection with a broken copy of world_map.json
         with self.assertRaises(ValueError) as cm:
-            map_graph = MapGraph("disconnected_map.json")
+            map_graph = MapGraph("testing_resources/disconnected_map.json")
         # Verify it was actually the directed edges error
         self.assertIn("islands", str(cm.exception))
 
@@ -70,7 +70,7 @@ class TestMapAndQuestGraphs(unittest.TestCase):
 
         # Test cycle detection on a broken copy of quests.json
         with self.assertRaises(ValueError) as cm:
-            quest_graph = QuestGraph("cycle_quests.json")
+            quest_graph = QuestGraph("testing_resources/cycle_quests.json")
         # Verify it was actually the directed edges error
         self.assertIn("Cyclic dependency", str(cm.exception))
 
