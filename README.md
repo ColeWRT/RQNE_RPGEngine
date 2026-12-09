@@ -43,7 +43,7 @@ This project is composed of several main parts that were completed in stages. Th
     - Each file has a custom JSON schema that is parsed by the initialization function of Map, Quest and Dialogue Graph classes.
     - The "testing_resources" subfolder contains intentionally broken copies of the main files that are used for unittesting
 
-- main.py and utils.py
+- main.py
     - The keystone. Takes all the other parts of the project as loose data structures and binds them together into a storytelling game. 
     - Tracks player state through a set of internal hash tables for O(1) access complexity for any given detail (current location, active quests, etc.)
     - Takes a bunch of impressive backend code and actually makes it a game.
