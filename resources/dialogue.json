@@ -1,0 +1,277 @@
+{
+    "dialogue" : {
+        "bea" : {
+            "start_node" : "01_greeting",
+            "nodes" : {
+                "01_greeting" : {
+                    "text" : "BEA: Hey! You're the new ritualist, right?",
+                    "triggers" : {},
+                    "options": [
+                        {
+                            "text" : "Yeah, I was hired as the new protege of Callum!",
+                            "next_node" : "02_warmwelcome",
+                            "properties" : {"break" : false}
+                        },
+                        {
+                            "text" : "I guess. Saw you were hiring and figured I might as well keep the Old Ones under wraps.",
+                            "next_node" : "03_coldwelcome",
+                            "properties" : {"break" : false}
+                        }
+                    ]
+                },
+                "02_warmwelcome" : {
+                    "text" : "BEA: Excellent! Well, no time to waste. Let's get you started right away. Go talk to Callum in the Storeroom and see who we're dealing with today.",
+                    "triggers" : {"activate_quest" : "quest_001"},
+                    "options" : [
+                        {
+                            "text" : "You got it, boss!",
+                            "next_node" : "04_calorder",
+                            "properties" : {"break" : true}
+                        }
+                    ]
+                },
+                "03_coldwelcome" : {
+                    "text" : "BEA: Well, we do a bit more than just containment. They require care as well. Speaking of, let's get your first assignment started. Go talk to Callum in the Storeroom and see what's scheduled for today.",
+                    "triggers" : {"activate_quest" : "quest_001"},
+                    "options" : [
+                        {
+                            "text" : "Will do.",
+                            "next_node" : "04_calorder",
+                            "properties" : {"break" : true}
+                        }
+                    ]
+                },
+                "04_calorder" : {
+                    "text" : "BEA: Got Callum's order?",
+                    "triggers" : {},
+                    "options" : [
+                        {
+                            "text" : "Nope.",
+                            "next_node" : "04_calorder",
+                            "properties" : {"break" : true}
+                        },
+                        {
+                            "text" : "Yes! We're working with the Flowering Denizen today.",
+                            "next_node" : "05_fdplan",
+                            "properties" : {"break" : false, "required_items" : {"cal_order" : 1}}
+                        }
+                    ]
+                },
+                "05_fdplan" : {
+                    "text" : "BEA: Let me see that order.\nYou hand over the paper.\nBEA: Hmm, okay. Looks like we'll be making a floral tea as an offering to the Denizen. You'll need this key to the garden, go pick some flowers and get a tea set together.",
+                    "triggers" : {"activate_quest" : "quest_002", "take_items" : {"cal_order": 1}, "give_items" : {"garden_key": 1}},
+                    "options" : [
+                        {
+                            "text" : "What am I looking for, exactly?",
+                            "next_node" : "06_beatea",
+                            "properties" : {"break" : false}
+                        },
+                        {
+                            "text" : "Got it. I'm on the case!",
+                            "next_node" : "06_beatea",
+                            "properties" : {"break" : true}
+                        }
+                    ]
+                },
+                "06_beatea" : {
+                    "text" : "BEA: You'll need flowers, teacups, and a kettle, and then you'll need to assemble them. Do you have the tea set yet?",
+                    "triggers" : {},
+                    "options" : [
+                        {
+                            "text" : "Still working on it.",
+                            "next_node" : "06_beatea",
+                            "properties" : {"break" : true}
+                        },
+                        {
+                            "text" : "Here's the tea set, Bea.",
+                            "next_node" : "07_gotime",
+                            "properties" : {"break" : false, "required_items" : {"tea_set" : 1}}
+                        }
+                    ]
+                },
+                "07_gotime" : {
+                    "text" : "BEA: Well done! It smells amazing, the Denizen will love this. Speaking of, go bring it to them!",
+                    "triggers" : {"complete_quest" : "quest_002", "activate_quest" : "quest_003"},
+                    "options" : [
+                        {
+                            "text" : "I'm kind of nervous. They're an old god, right?",
+                            "next_node" : "08_beassurance",
+                            "properties" : {"break" : false}
+                        },
+                        {
+                            "text" : "Okay. Hopefully they like it.",
+                            "next_node" : "09_beawait",
+                            "properties" : {"break" : true}
+                        }
+                    ]
+                },
+                "08_beassurance" : {
+                    "text" : "BEA: I've worked with the Flowering Denizen before. They're lovely. Just be respectful, is all, and share a cup of tea with them. You'll do great!",
+                    "triggers" : {},
+                    "options" : [
+                        {
+                            "text" : "I guess this my new routine, right? I have to start sometime.",
+                            "next_node" : "09_beawait",
+                            "properties" : {"break" : true}
+                        }
+                    ]
+                },
+                "09_beawait" : {
+                    "text" : "BEA: Have you shared your tea with the Denizen yet? How did it go?",
+                    "triggers" : {},
+                    "options" : [
+                        {
+                            "text" : "I still need to talk to them.",
+                            "next_node" : "09_beawait",
+                            "properties" : {"break" : true}
+                        },
+                        {
+                            "text" : "I did! It went great!",
+                            "next_node" : "10_beaend",
+                            "properties" : {"break" : false, "required_quest":"quest_004"}
+                        },
+                        {
+                            "text" : "<Offer Denizen's Blessing> I did! It was great! They wanted me to give this to you.",
+                            "next_node" : "11_beablessed",
+                            "properties" : {"break" : false, "required_quest" : "quest_004"}
+                        }
+                    ]
+                },
+                "10_beaend" : {
+                    "text" : "BEA: Glad it went well! Well done for your first day on the job. Let's go get lunch, and then we'll see what awaits us in the afternoon.",
+                    "triggers" : {},
+                    "options" : [
+                        {
+                            "text" : "Let's do it!",
+                            "next_node" : "None",
+                            "properties" : {"break" : true}
+                        }
+                    ]
+                },
+                "11_beablessed" : {
+                    "text" : "BEA: Oh! How remarkable! Thank you very much.\nBea tucks the blessing into a small locket.\nBEA: Well done for your first day on the job. Let's go get lunch, and then we'll see what awaits us in the afternoon.",
+                    "triggers" : {"quest_complete" : "quest_004", "take_items" : "fd_bless"},
+                    "options" : [
+                        {
+                            "text": "Let's do it!",
+                            "next_node": "None",
+                            "properties": {"break" : true, "end" : true}
+                        }
+                    ]
+                }
+            }
+        },
+        "cal" : {
+            "start_node" : "12_calgreet",
+            "nodes" : {
+                "12_calgreet" : {
+                    "text" : "CALLUM: Hello, ritualist. Welcome to Grayfern Gardens Divinity Containment. Can I help you get started with anything?",
+                    "triggers" : {},
+                    "options" : [
+                        {
+                            "text" : "Not right now. Thanks though.",
+                            "next_node" : "12_calgreet",
+                            "properties" : {"break" : true}
+                        },
+                        {
+                            "text" : "Yeah! Do you have an order form for me? What am I working on?",
+                            "next_node" : "13_ordergive",
+                            "properties" : {"break" : false, "required_quest" : "quest_001"}
+                        }
+                    ]
+                },
+                "13_ordergive" : {
+                    "text" : "CALLUM: Here you go. You'll be working with the Flowering Denizen today. Bring this order form to Bea, she'll tell you what to do.",
+                    "triggers" : {"give_items": {"cal_order" : 1}, "quest_complete" : "quest_001"},
+                    "options" : [
+                        {
+                            "text" : "Alright, thank you.",
+                            "next_node" : "14_calwait",
+                            "properties" : {"break" : true}
+                        }
+                    ]
+                },
+                "14_calwait" : {
+                    "text" : "CALLUM: Hi! Can I help you with anything?",
+                    "triggers" : {},
+                    "options" : [
+                        {
+                            "text" : "No, not right now.",
+                            "next_node" : "14_calwait",
+                            "properties" : {"break" : true}
+                        },
+                        {
+                            "text" : "<Offer Denizen's Blessing> The Denizen told me to give this to you!",
+                            "next_node" : "15_calbless",
+                            "properties" : {"break" : false, "required_quest" : "quest_004"}
+                        }
+                    ]
+                },
+                "15_calbless" : {
+                    "text" : "CALLUM: Oh, incredible! I take it the tea ritual went well, then. Good to see you're settling in.",
+                    "triggers" : {"quest_complete" : "quest_004"},
+                    "options" : [
+                        {
+                            "text" : "Yeah, I think I'll get used to working here pretty quick.",
+                            "next_node" : "None",
+                            "properties" : {"break" : true, "end" : true}
+                        },
+                        {
+                            "text" : "I'm looking forward to my next assignment!",
+                            "next_node" : "None",
+                            "properties" : {"break" : true, "end" : true}
+                        }
+                    ]
+                }
+            }
+        },
+        "denizen" : {
+            "start_node" : "16_fdgreet",
+            "nodes" : {
+                "16_fdgreet" : {
+                    "text" : "THE FLOWERING DENIZEN: hello ritualist. do you bring me an offering?",
+                    "triggers" : {},
+                    "options" : [
+                        {
+                            "text" : "Not yet, your grace. Soon.",
+                            "next_node" : "16_fdgreet",
+                            "properties" : {"break" : true}
+                        },
+                        {
+                            "text" : "<Offer tea> Yes, your grace. Here you are, a measure of hospitality and appeasement.",
+                            "next_node" : "17_fdfed",
+                            "properties" : {"break":false, "required_quest":"quest_003", "required_items":{"tea_set":1}}
+                        }
+                    ]
+                },
+                "17_fdfed" : {
+                    "text" : "THE FLOWERING DENIZEN: ah, thank you, ritualist. accept this token of my appreciation, and share it with your compatriots",
+                    "triggers" : {"quest_complete" : "quest_003", "activate_quest" : "quest_004", "take_items" : "tea_set"},
+                    "options" : [
+                        {
+                            "text" : "Thank you, your grace.",
+                            "next_node" : "18_fdwait",
+                            "properties" : {"break" : true}
+                        }
+                    ]
+                },
+                "18_fdwait" : {
+                    "text" : "THE FLOWERING DENIZEN: i await your next offering, ritualist.",
+                    "triggers" : {},
+                    "options" : [
+                        {
+                            "text" : "It will be a little while, your grace.",
+                            "next_node" : "18_fdwait",
+                            "properties" : {"break" : true}
+                        },
+                        {
+                            "text" : "I still have yet to share your last gift, your grace.",
+                            "next_node" : "18_fdwait",
+                            "properties" : {"break" : true, "required_items" : "fd_bless"}
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

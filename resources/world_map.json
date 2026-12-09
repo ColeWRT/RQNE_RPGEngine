@@ -1,4 +1,5 @@
 {
+    "start_room" : "room_001",
     "rooms" : {
         "room_001" : {
             "name" : "Tea Room",
@@ -16,7 +17,7 @@
             "properties" : {
                 "description" : "The rough wooden walls of the storeroom are hidden behind shelves and stacks of crates. Everything is precisely labeled in less-than-neat handwriting. It smells like salt and earth.",
                 "lock" : "",
-                "characters" : ["callum"],
+                "characters" : ["cal"],
                 "items" : ["teacups"]
             }
         },

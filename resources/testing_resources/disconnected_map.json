@@ -1,4 +1,5 @@
 {
+    "start_room": "room_001",
     "rooms": {
         "room_001": {
             "name": "Tea Room",

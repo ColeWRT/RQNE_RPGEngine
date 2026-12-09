@@ -65,11 +65,14 @@ class MapNode(Node):
 
 class MapGraph:
     def __init__(self, map_file : str):
+        self.start_location = ""
         self.map_nodes : dict = {}
 
         # Load map from JSON file into map_nodes dictionary
         with open("resources/"+map_file, "r") as file:
-            for room_id, data in json.load(file)["rooms"].items():
+            mapdict = json.load(file)
+            self.start_location = mapdict["start_room"]
+            for room_id, data in mapdict["rooms"].items():
                 # Create map node for each room id
                 self.add_room(room_id, set(data["neighbors"]), data["name"], data["properties"])
 
@@ -132,6 +135,10 @@ class MapGraph:
     def get_room(self, room_id : str):
         return self.map_nodes[room_id]
 
+    def get_start_location(self):
+        return self.start_location
+
+
 
 # QUEST NODE AND GRAPH
 
@@ -157,7 +164,7 @@ class QuestGraph:
     def __init__(self, quest_file : str):
         self.quest_nodes : dict = {}
 
-         # Load quests from JSON file into quest_nodes dictionary
+        # Load quests from JSON file into quest_nodes dictionary
         with open("resources/"+quest_file, "r") as file:
             for quest_id, data in json.load(file)["quests"].items():
                 # Create quest node for each id
@@ -207,5 +214,9 @@ class QuestGraph:
 
         # A cycle exists if less nodes were visited than exist nodes total.
         return len(visited) != len(self.quest_nodes)
+
+    # additional functions
+    def get_quests(self):
+        return list(self.quest_nodes.keys())
 
     
