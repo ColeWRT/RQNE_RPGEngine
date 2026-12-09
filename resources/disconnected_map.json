@@ -1,0 +1,64 @@
+{
+    "rooms": {
+        "room_001": {
+            "name": "Tea Room",
+            "neighbors": [
+                "room_002"
+            ],
+            "properties": {
+                "description": "A small, cozy room filled with brewing equipment and bundles of leaves. A fire burns in the stove and under a cauldron in the center. The air smells strongly of tea.",
+                "lock": "",
+                "characters": [
+                    "bea"
+                ],
+                "items": [
+                    "kettle"
+                ]
+            }
+        },
+        "room_002": {
+            "name": "Storeroom",
+            "neighbors": [
+                "room_001"
+            ],
+            "properties": {
+                "description": "The rough wooden walls of the storeroom are hidden behind shelves and stacks of crates. Everything is precisely labeled in less-than-neat handwriting. It smells like salt and earth.",
+                "lock": "",
+                "characters": [
+                    "callum"
+                ],
+                "items": [
+                    "teacups"
+                ]
+            }
+        },
+        "room_003": {
+            "name": "Path",
+            "neighbors": [
+                "room_004"
+            ],
+            "properties": {
+                "description": "A winding garden path makes its way beneath willow trees and trellises dripping with flowers. Insects hum about, and the sun burns bright overhead. The smell of pollen is suffocating.",
+                "lock": "garden_key",
+                "characters": [],
+                "items": [
+                    "flowers"
+                ]
+            }
+        },
+        "room_004": {
+            "name": "Grotto",
+            "neighbors": [
+                "room_003"
+            ],
+            "properties": {
+                "description": "Sunlight filters down through the canopy above, landing in splotches on a small pond. In the center sits a stone idol covered in unearthly blooms. A strange static fills the air.",
+                "lock": "",
+                "characters": [
+                    "denizen"
+                ],
+                "items": []
+            }
+        }
+    }
+}

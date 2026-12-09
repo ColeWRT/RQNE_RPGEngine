@@ -21,19 +21,23 @@ class TestMapAndQuestGraphs(unittest.TestCase):
         self.assertTrue(map_graph.is_bidirectional())
 
         # Ensure that a non-bidirectional graph gets flagged
-        map_graph = MapGraph("directed_map.json")
-        self.assertFalse(map_graph.is_bidirectional())
+        # Tested using an intentionally broken copy of world_map.json
+        with self.assertRaises(ValueError) as cm:
+            map_graph = MapGraph("directed_map.json")
+        # Verify it was actually the directed edges error
+        self.assertIn("Directed edges", str(cm.exception))
         
 
     def test_BFS_island_detection(self):
-        # Disconnected map reports islands
-        map_graph = MapGraph("disconnected_map.json")
-        self.assertTrue(map_graph.has_islands())
-
-        # World map should not
+        # Check world map, make sure it has no islands
         map_graph = MapGraph("world_map.json")
         self.assertFalse(map_graph.has_islands())
 
+        # Test island detection with a broken copy of world_map.json
+        with self.assertRaises(ValueError) as cm:
+            map_graph = MapGraph("disconnected_map.json")
+        # Verify it was actually the directed edges error
+        self.assertIn("islands", str(cm.exception))
 
     def test_parse_quest_json(self):
         quest_graph = QuestGraph("quests.json")
@@ -44,9 +48,9 @@ class TestMapAndQuestGraphs(unittest.TestCase):
             self.assertIsInstance(node.get_name(), str)
             self.assertIsInstance(node.get_prerequisites(), set)
 
-    def test_quest_in_degreeS(self):
+    def test_quest_in_degrees(self):
         quest_graph = QuestGraph("quests.json")
-        degrees = quest_graph.computer_degrees()
+        degrees = quest_graph.compute_degrees()
 
         for qid, qnode in quest_graph.quest_nodes.items():
             self.assertEqual(degrees[qid], len(qnode.prerequisites))
@@ -60,11 +64,15 @@ class TestMapAndQuestGraphs(unittest.TestCase):
                 break
 
     def test_kahn_cycle_detect(self):
-        quest_graph = QuestGraph("cycle_quests.json")
-        self.assertTrue(quest_graph.detect_cycles())
-
+        # Check the world quest file for no cycles
         quest_graph = QuestGraph("quests.json")
         self.assertFalse(quest_graph.detect_cycles())
+
+        # Test cycle detection on a broken copy of quests.json
+        with self.assertRaises(ValueError) as cm:
+            quest_graph = QuestGraph("cycle_quests.json")
+        # Verify it was actually the directed edges error
+        self.assertIn("Cyclic dependency", str(cm.exception))
 
 
 if __name__ == "__main__":
