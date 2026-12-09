@@ -219,4 +219,7 @@ class QuestGraph:
     def get_quests(self):
         return list(self.quest_nodes.keys())
 
+    def get_name(self, qid):
+        return self.quest_nodes[qid].name
+
     

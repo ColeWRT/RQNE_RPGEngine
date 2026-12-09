@@ -35,10 +35,15 @@ def build_room(room_id):
     print("Location: " + build_node.get_name())
     print(build_node.get_property("description"))
     characters = build_node.get_property("characters")
+    items = build_node.get_property("items")
     if characters:
         print("Characters:")
         for character in characters:
             print(" - " + translate.get(character, character))
+    if items:
+        print("Items:")
+        for item in items:
+            print(" - " + translate.get(item, item))
     print("Exits:")
     for idx, room in enumerate(list(build_node.get_neighbors())):
         print(f" {idx + 1}. {map_graph.get_room(room).get_name()}")
@@ -64,7 +69,7 @@ def handle_go(action_tokens):
         if target_room.get_property("locked"):
             required_key = target_room.get_property("required_key")
             if player_info["inventory"].get(required_key, 0) <= 0:
-                print(f"The path to {target_room.get_name()} is locked! You need: {required_key}")
+                print(f"The path to {target_room.get_name()} is locked! You need: {translate.get(required_key, required_key)}")
                 return
             else:
                 print(f"You unlocked {target_room.get_name()} using {required_key}!")
@@ -188,6 +193,35 @@ def handle_craft(action_tokens):
     else:
         print("Cannot craft item due to missing ingredients.")
 
+def handle_get(action_tokens):
+    if not action_tokens:
+        print("Grab what? Type 'grab [item id]'")
+    item_input = " ".join(action_tokens).lower()
+    current_room = map_graph.get_room(player_info["location"])
+    room_items = current_room.get_property("items")
+    if not room_items:
+        print("There are no items here to grab.")
+        return
+
+    # Resolve input name against item IDs or translated display names
+    target_item_id = None
+    for item_id in room_items:
+        translated_name = translate.get(item_id, item_id).lower()
+        if item_input == item_id.lower() or item_input == translated_name:
+            target_item_id = item_id
+            break
+
+    if target_item_id:
+        # 1. Remove from room inventory (set/list)
+        room_items.remove(target_item_id)
+        # 2. Add to player inventory in O(1) time
+        player_info["inventory"][target_item_id] += 1
+        # 3. Print confirmation message
+        display_name = translate.get(target_item_id, target_item_id)
+        print("\nYou picked up: " + display_name + "!")
+    else:
+        print("There is no '" + " ".join(action_tokens) + "' here to grab.")
+
 
 def main():
     build_room(player_info["location"])
@@ -205,6 +239,7 @@ def main():
             print(" go [number] - Move to an adjacent location")
             print(" chat [name] - Talk to a character in the room")
             print(" craft [item] - Craft an item using recipes")
+            print(" grab  [item] - Get an item from the room")
             print(" inventory - Check your items")
             print(" quests - View active/completed quests")
             print(" quit - Exit game")
@@ -214,6 +249,8 @@ def main():
             handle_chat(args)
         elif cmd == "craft":
             handle_craft(args)
+        elif cmd == "grab":
+            handle_get(args)
         elif cmd == "inventory":
             print("\n--- Inventory ---")
             for item, qty in player_info["inventory"].items():
@@ -223,7 +260,7 @@ def main():
             print("\n--- Quest Log ---")
             for qid, status in player_info["quest_status"].items():
                 if status in ("active", "completed"):
-                    print(f" [{status.upper()}] {qid}")
+                    print(f" [{status.upper()}] {quest_graph.get_name(qid)}")
         elif cmd == "quit":
             print("Goodbye!")
             gameloop = False

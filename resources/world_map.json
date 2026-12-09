@@ -6,7 +6,7 @@
             "neighbors" : ["room_002", "room_003"],
             "properties" : {
                 "description" : "A small, cozy room filled with brewing equipment and bundles of leaves. A fire burns in the stove and under a cauldron in the center. The air smells strongly of tea.",
-                "lock" : "",
+                "locked" : false,
                 "characters" : ["bea"],
                 "items" : ["kettle"]            
             }
@@ -16,7 +16,7 @@
             "neighbors" : ["room_001", "room_003"],
             "properties" : {
                 "description" : "The rough wooden walls of the storeroom are hidden behind shelves and stacks of crates. Everything is precisely labeled in less-than-neat handwriting. It smells like salt and earth.",
-                "lock" : "",
+                "locked" : false,
                 "characters" : ["cal"],
                 "items" : ["teacups"]
             }
@@ -26,7 +26,8 @@
             "neighbors" : ["room_001", "room_002", "room_004"],
             "properties" : {
                 "description" : "A winding garden path makes its way beneath willow trees and trellises dripping with flowers. Insects hum about, and the sun burns bright overhead. The smell of pollen is suffocating.",
-                "lock" : "garden_key",
+                "locked" : true,
+                "required_key" : "garden_key",
                 "characters" : [],
                 "items" : ["flowers"]
             }
@@ -36,7 +37,7 @@
             "neighbors" : ["room_003"],
             "properties" : {
                 "description" : "Sunlight filters down through the canopy above, landing in splotches on a small pond. In the center sits a stone idol covered in unearthly blooms. A strange static fills the air.",
-                "lock" : "",
+                "locked" : false,
                 "characters" : ["denizen"],
                 "items" : []
             }

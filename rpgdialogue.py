@@ -30,7 +30,7 @@ class DialogueGraph:
     # Navigation Methods:
     def apply_triggers(self, node_id : str, player_info : dict):
         for key, value in self.dialogue_nodes[node_id].triggers.items():
-            if key == "complete_quest" and player_info["quest_status"][value] == "active":
+            if key == "complete_quest":
                 player_info["quest_status"][value] = "completed"
             elif key == "activate_quest":
                 player_info["quest_status"][value] = "active"
